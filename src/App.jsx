@@ -7,44 +7,54 @@ import ProductDetails from "./pages/ProductDetails";
 import Cart from "./pages/Cart";
 
 function App() {
+  // Dark Mode State
   const [darkMode, setDarkMode] = useState(false);
+
+  // Search State
   const [search, setSearch] = useState("");
+
+  // Toggle Theme
+  const toggleDarkMode = () => {
+    setDarkMode((prev) => !prev);
+  };
 
   return (
     <div
       style={{
         backgroundColor: darkMode ? "#121212" : "#ffffff",
         color: darkMode ? "#ffffff" : "#000000",
-        minHeight: "100vh"
+        minHeight: "100vh",
+        transition: "0.3s",
       }}
     >
       <BrowserRouter>
-        <button
-          onClick={() => setDarkMode(!darkMode)}
-          style={{
-            margin: "10px",
-            padding: "8px 12px",
-            border: "none",
-            borderRadius: "5px",
-            cursor: "pointer",
-          }}
-        >
-          {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
-        </button>
-
         <Navbar
-           search={search}
-            setSearch={setSearch}
-            darkMode={darkMode}
-          />
+          search={search}
+          setSearch={setSearch}
+          darkMode={darkMode}
+          toggleDarkMode={toggleDarkMode}
+        />
 
         <Routes>
           <Route
-           path="/"
-          element={<Home darkMode={darkMode} search={search} />}
-         />
-          <Route path="/product/:id" element={<ProductDetails />} />
-          <Route path="/cart" element={<Cart />} />
+            path="/"
+            element={
+              <Home
+                darkMode={darkMode}
+                search={search}
+              />
+            }
+          />
+
+          <Route
+            path="/product/:id"
+            element={<ProductDetails />}
+          />
+
+          <Route
+            path="/cart"
+            element={<Cart />}
+          />
         </Routes>
       </BrowserRouter>
     </div>
